@@ -37,7 +37,8 @@ links:
   ios: "https://apps.apple.com/app/YOUR-APP-ID"
   android: "https://play.google.com/store/apps/details?id=YOUR.PACKAGE"
   iosBeta: "https://testflight.apple.com/join/YOUR-CODE"
-  androidBeta: "https://play.google.com/apps/testing/YOUR.PACKAGE"
+  androidBeta: "https://groups.google.com/g/YOUR-GROUP"
+  androidBetaStore: "https://play.google.com/apps/testing/YOUR.PACKAGE"
 ---
 
 Write a brief description of your app here.
@@ -46,6 +47,8 @@ Write a brief description of your app here.
 Only include links that actually exist; omit unavailable fields rather than leaving empty strings. Images are optional while drafting. Image paths are relative to `public/`; do not include `public/` in the path. Use 1024 × 500 images, matching Google Play feature graphics. Cards show the full image within that ratio without cropping. Lower `order` values appear first.
 
 Set `sample: true` only for demonstration entries. Real entries omit it.
+
+Use `androidBeta` for early access signup and `androidBetaStore` for the Google Play beta app link. The latter displays a Google Play icon and “Download from Google Play (early access required)”. Each link appears only when its URL is provided.
 
 ## Publish to GitHub Pages
 

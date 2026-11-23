@@ -48,6 +48,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.2rem, 6.4
 .image-placeholder span { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -.02em; }
 .image-placeholder small { color: #4e554f; font-size: .8rem; }
 .app-heading { display: flex; gap: 15px; align-items: center; margin: 23px 0 10px; }
+.app-icon { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
 .app-heading h2 { margin: 0; font-size: 1.3rem; font-weight: 500; overflow-wrap: anywhere; }
 .sample-label { border: 1px solid var(--line); padding: 4px 8px; font-size: .7rem; color: var(--muted); border-radius: 5px; }
 .app-description { color: var(--muted); line-height: 1.7; }

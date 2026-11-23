@@ -4,9 +4,9 @@ import { render, type CollectionEntry } from 'astro:content';
 interface Props { app: CollectionEntry<'apps'> }
 const { app } = Astro.props;
 const { Content } = await render(app);
-const { name, image, imageAlt, links, sample } = app.data;
+const { name, icon, image, imageAlt, links, sample } = app.data;
 const base = import.meta.env.BASE_URL;
-const labels = { ios: 'App Store', android: 'Google Play', iosBeta: 'iOS beta', androidBeta: 'Join Android early access' };
+const labels = { ios: 'App Store', android: 'Google Play', iosBeta: 'iOS beta', androidBeta: 'Join early access on Google Play', androidBetaStore: 'Download from Google Play (early access required)' };
 const availableLinks = Object.entries(links) as [keyof typeof labels, string][];
 ---
 <article class="app-card">
@@ -21,14 +21,17 @@ const availableLinks = Object.entries(links) as [keyof typeof labels, string][];
       </div>
     )}
   </div>
-  <div class="app-heading"><h2>{name}</h2>{sample && <span class="sample-label">Sample</span>}</div>
+  <div class="app-heading">
+    {icon && <img class="app-icon" src={`${base}${icon.replace(/^\//, '')}`} alt="" width="32" height="32" loading="lazy" decoding="async" />}
+    <h2>{name}</h2>{sample && <span class="sample-label">Sample</span>}
+  </div>
   <div class="app-description"><Content /></div>
   {availableLinks.length > 0 ? (
     <div class="store-links" aria-label={`Download ${name}`}>
       {availableLinks.map(([key, href]) => <a href={href} aria-label={`${labels[key]} for ${name}`}>
-        {key === 'androidBeta' && <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3 2L13 12L3 22Z"/><path fill="#34A853" d="M3 2L16 9L13 12Z"/><path fill="#FBBC04" d="M16 9L21 12L16 15L13 12Z"/><path fill="#EA4335" d="M3 22L13 12L16 15Z"/></svg>}
-        {labels[key]}
-        {key !== 'androidBeta' && <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M4 4H12V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+        {(key === 'androidBeta' || key === 'androidBetaStore') && <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3 2L13 12L3 22Z"/><path fill="#34A853" d="M3 2L16 9L13 12Z"/><path fill="#FBBC04" d="M16 9L21 12L16 15L13 12Z"/><path fill="#EA4335" d="M3 22L13 12L16 15Z"/></svg>}
+        <span>{labels[key]}</span>
+        {key !== 'androidBeta' && key !== 'androidBetaStore' && <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M4 4H12V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>}
       </a>)}
     </div>
   ) : <p class="link-placeholder">{sample ? 'Store and beta links will appear here.' : 'Download links coming soon.'}</p>}
