@@ -4,10 +4,10 @@ import { glob } from 'astro/loaders';
 
 const apps = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/apps' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
-    icon: z.string().optional(),
-    image: z.string().optional(),
+    icon: image().optional(),
+    image: image().optional(),
     imageAlt: z.string().optional(),
     order: z.number().default(0),
     sample: z.boolean().default(false),

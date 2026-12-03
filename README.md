@@ -16,8 +16,8 @@ Open the local URL printed by Astro. Run `npm run build` for type/content checks
 ## Update content
 
 - `src/data/site.ts`: display name, headline, and introduction.
-- `src/content/apps/*.md`: one file per app. The Markdown body is its brief description.
-- `public/images/`: add your featured images here.
+- `src/content/apps/<app-name>/index.md`: one folder per app. The Markdown body is its brief description.
+- Keep each app's icon and featured image alongside its `index.md`.
 - `src/content/privacy.md`: replace the placeholder with your shared policy.
 - `src/content/faq.md`: edit questions and answers.
 
@@ -25,13 +25,14 @@ The four sample apps are explicitly labeled. Replace or delete their files when 
 
 ### Add an app
 
-Create `src/content/apps/my-app.md`:
+Create `src/content/apps/my-app/index.md` and place its images in the same folder:
 
 ```yaml
 ---
 name: "My App"
 order: 1
-image: "images/my-app.webp"
+icon: "./icon.png"
+image: "./featured.png"
 imageAlt: "My App showing its main screen"
 links:
   ios: "https://apps.apple.com/app/YOUR-APP-ID"
@@ -44,7 +45,7 @@ links:
 Write a brief description of your app here.
 ```
 
-Only include links that actually exist; omit unavailable fields rather than leaving empty strings. Images are optional while drafting. Image paths are relative to `public/`; do not include `public/` in the path. Use 1024 × 500 images, matching Google Play feature graphics. Cards show the full image within that ratio without cropping. Lower `order` values appear first.
+Only include links that actually exist; omit unavailable fields rather than leaving empty strings. Images are optional while drafting. Image paths are relative to the app's `index.md`, such as `./icon.png` and `./featured.png`. Use 1024 × 500 images, matching Google Play feature graphics. Cards show the full image within that ratio without cropping. Lower `order` values appear first.
 
 Set `sample: true` only for demonstration entries. Real entries omit it.
 
