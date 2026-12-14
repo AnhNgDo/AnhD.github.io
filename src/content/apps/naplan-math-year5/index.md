@@ -9,5 +9,5 @@ links:
   androidBetaStore: "https://play.google.com/store/apps/details?id=anhD.naplan.math.year5"
 ---
 
-Helps children in Years 4 and 5 build confidence in numeracy for NAPLAN and everyday problem-solving. Short focus practice sessions cover many key topics - including arithmetic, patterns, geometry and data, etc. Targeted revision and learning activity reports to help parents support learning.
+Build numeracy confidence for Years 4–5 with short practice sessions for NAPLAN and everyday problem-solving. Cover arithmetic, patterns, geometry and data, with targeted revision and progress reports to help parents support learning.
 
